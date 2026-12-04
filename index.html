@@ -890,9 +890,9 @@
   </div>
 </div>
 
-<!-- BEFORE & AFTER — House Washing uses real job photos. The other three cards are commented out
-     below until their own photos are ready; un-comment each one and swap in the photos. -->
-<section id="beforeafter" style="background: var(--white); padding: 100px 5%;">
+<!-- BEFORE & AFTER — HIDDEN until real job photos are ready.
+     To show it again: delete  hidden  and  display:none;  from the tag below, then swap in your own photos. -->
+<section id="beforeafter" hidden style="display:none; background: var(--white); padding: 100px 5%;">
   <div style="text-align:center; margin-bottom: 56px;">
     <p class="section-eyebrow" style="justify-content:center;">
       The Results
@@ -901,17 +901,17 @@
     <p style="font-size:.95rem;color:var(--muted);max-width:480px;margin:1rem auto 0;line-height:1.8;font-weight:300;">Swipe to see the transformation. Every job is documented — we send you a full photo report before we leave.</p>
   </div>
 
-  <div class="ba-grid" style="grid-template-columns: 1fr; max-width: 680px;">
+  <div class="ba-grid">
 
     <!-- Card 1 -->
     <div class="ba-card">
       <div class="ba-slider-wrap">
         <div class="ba-after">
-          <img src="/assets/before-after/house-after.jpg" alt="Vinyl siding after soft washing, clean and bright" width="1200" height="900" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=700&auto=format&fit=crop&q=80" alt="Clean house exterior after washing" />
           <span class="ba-label ba-label-after">After</span>
         </div>
         <div class="ba-before">
-          <img src="/assets/before-after/house-before.jpg" alt="Vinyl siding before soft washing, covered in mildew and algae" width="1200" height="900" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=700&auto=format&fit=crop&q=80" alt="Dirty house exterior before washing" style="filter:saturate(.4) brightness(.7);" />
           <span class="ba-label ba-label-before">Before</span>
         </div>
         <input type="range" class="ba-range" min="0" max="100" value="50" oninput="updateSlider(this)" />
@@ -921,8 +921,7 @@
       <p class="ba-caption">House Washing</p>
     </div>
 
-    <!-- HIDDEN until real photos are ready (Driveway, Fence, Deck & Patio)
-    <!~~ Card 2 ~~>
+    <!-- Card 2 -->
     <div class="ba-card">
       <div class="ba-slider-wrap">
         <div class="ba-after">
@@ -957,7 +956,7 @@
       <p class="ba-caption">Fence Cleaning</p>
     </div>
 
-    <!~~ Deck & Patio (placeholder until real photos are added) ~~>
+    <!-- Deck & Patio (placeholder until real photos are added) -->
     <div class="ba-card">
       <div class="ba-slider-wrap">
         <div class="ba-after">
@@ -975,7 +974,6 @@
       <p class="ba-caption">Deck &amp; Patio Cleaning</p>
     </div>
 
-    -->
   </div>
   <p style="text-align:center; margin-top:40px; font-size:.78rem; color:var(--muted); letter-spacing:.08em;">Drag the slider to reveal the transformation</p>
 </section>
@@ -1008,7 +1006,7 @@
     width: 100%; height: 100%; object-fit: cover; display: block;
     pointer-events: none;
   }
-  .ba-before { clip-path: inset(0 50% 0 0); }
+  .ba-before { width: 50%; }
   .ba-divider {
     position: absolute; top: 0; bottom: 0;
     left: 50%; width: 2px; background: var(--white);
@@ -1100,7 +1098,6 @@
         <li><span><span class="area-pin">○</span><a href="/edisto-island/" class="area-link">Edisto Island</a></span><span class="area-tag">Service Zone</span></li>
         <li><span><span class="area-pin">○</span><a href="/mount-pleasant/" class="area-link">Mount Pleasant</a></span><span class="area-tag">Service Zone</span></li>
         <li><span><span class="area-pin">○</span><a href="/folly-beach/" class="area-link">Folly Beach</a></span><span class="area-tag">Service Zone</span></li>
-        <li><span><span class="area-pin">○</span><a href="/lowcountry/" class="area-link">Greater Lowcountry</a></span><span class="area-tag">Service Zone</span></li>
       </ul>
     </div>
     <div class="areas-map-placeholder">
@@ -1360,7 +1357,7 @@
     const divider = wrap.querySelector('.ba-divider');
     const handle = wrap.querySelector('.ba-handle');
     const pct = input.value + '%';
-    before.style.clipPath = 'inset(0 ' + (100 - input.value) + '% 0 0)';
+    before.style.width = pct;
     divider.style.left = pct;
     handle.style.left = pct;
   }
