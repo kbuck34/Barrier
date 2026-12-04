@@ -429,6 +429,11 @@
     opacity: 0; transition: opacity .3s;
   }
   .gallery-panel:hover .gallery-label { opacity: 1; }
+  .gallery-icon-panel { display: flex; align-items: center; justify-content: center; color: var(--brass); border-right: 1px solid rgba(255,255,255,.08); }
+  .gallery-icon-panel:last-child { border-right: none; }
+  .gallery-icon-panel svg { width: 56px; height: 56px; opacity: .85; transition: transform .5s ease, opacity .3s; }
+  .gallery-icon-panel:hover svg { transform: scale(1.1); opacity: 1; }
+  .gallery-icon-panel .gallery-label { opacity: 1; }
 
   /* ── TESTIMONIALS ── */
   #testimonials {
@@ -618,7 +623,7 @@
       grid-template-columns: 1fr;
     }
     #about { gap: 48px; }
-    #process { gap: 48px; }
+    #process { gap: 48px; padding-bottom: 56px; }
     #quote {
       gap: 48px;
       grid-template-areas: "left" "form" "contact";
@@ -667,7 +672,7 @@
   <ul class="nav-links">
     <li><a href="#services">Services</a></li>
     <li><a href="#process">Our Process</a></li>
-    <li><a href="#testimonials">Reviews</a></li>
+    <!-- REVIEWS LINK: <li><a href="#testimonials">Reviews</a></li> -->
     <li><a href="#areas">Service Areas</a></li>
     <li>
       <button type="button" class="contact-toggle" id="contactToggle" onclick="toggleContact()">
@@ -841,34 +846,33 @@
   </div>
 </section>
 
-<!-- GALLERY STRIP -->
+<!-- GALLERY STRIP — icon panels until real job photos are ready.
+     To use a photo: replace a panel's <svg>…</svg> with <img src="your-photo.jpg" alt="…" /> and remove "gallery-icon-panel" from its class. -->
 <div id="gallery">
-  <div class="gallery-panel">
-    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&auto=format&fit=crop&q=75" alt="House washing results" />
+  <div class="gallery-panel gallery-icon-panel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
     <span class="gallery-label">House Washing</span>
   </div>
-  <div class="gallery-panel">
-    <img src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=600&auto=format&fit=crop&q=75" alt="Clean Lowcountry home exterior" />
+  <div class="gallery-panel gallery-icon-panel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3 5 21"/><path d="M15 3l4 18"/><path d="M12 5v2"/><path d="M12 11v2"/><path d="M12 17v2"/></svg>
     <span class="gallery-label">Driveway Cleaning</span>
   </div>
-  <div class="gallery-panel">
-    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&auto=format&fit=crop&q=75" alt="Fence cleaning results" />
+  <div class="gallery-panel gallery-icon-panel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V7l2-3 2 3v14"/><path d="M15 21V7l2-3 2 3v14"/><path d="M3 10h18"/><path d="M3 16h18"/></svg>
     <span class="gallery-label">Fence Cleaning</span>
   </div>
-  <div class="gallery-panel">
-    <!-- Add deck/patio photo here: <img src="..." alt="Deck and patio cleaning results" /> -->
+  <div class="gallery-panel gallery-icon-panel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18"/><path d="M3 14h18"/><path d="M5 9v11"/><path d="M19 9v11"/><path d="M12 9v5"/><path d="M8 4h8l3 5H5z"/></svg>
     <span class="gallery-label">Deck &amp; Patio Cleaning</span>
   </div>
 </div>
 
-<!-- BEFORE & AFTER -->
-<section id="beforeafter" style="background: var(--white); padding: 100px 5%;">
+<!-- BEFORE & AFTER — HIDDEN until real job photos are ready.
+     To show it again: delete  hidden  and  display:none;  from the tag below, then swap in your own photos. -->
+<section id="beforeafter" hidden style="display:none; background: var(--white); padding: 100px 5%;">
   <div style="text-align:center; margin-bottom: 56px;">
     <p class="section-eyebrow" style="justify-content:center;">
-      <span style="display:inline-flex;align-items:center;gap:12px;">
-        <span style="display:block;width:32px;height:1px;background:var(--brass);"></span>
-        The Results
-      </span>
+      The Results
     </p>
     <h2 style="text-align:center;">Before & <em>After</em></h2>
     <p style="font-size:.95rem;color:var(--muted);max-width:480px;margin:1rem auto 0;line-height:1.8;font-weight:300;">Swipe to see the transformation. Every job is documented — we send you a full photo report before we leave.</p>
@@ -1018,7 +1022,10 @@
 </style>
 
 
-<section id="testimonials">
+<!-- REVIEWS — HIDDEN until there are real customer reviews.
+     To use: replace each [bracketed] placeholder with a real review (copy, add or delete cards as needed),
+     then delete  hidden  and  display:none;  from the section tag, and restore the two "Reviews" menu links (search for REVIEWS LINK). -->
+<section id="testimonials" hidden style="display:none;">
   <div class="testimonials-header">
     <p class="section-eyebrow">Client Stories</p>
     <h2>Trusted Across the <em>Lowcountry</em></h2>
@@ -1026,50 +1033,26 @@
   <div class="testimonials-grid">
     <div class="testimonial-card">
       <div class="stars">★★★★★</div>
-      <blockquote>"Our Kiawah Island driveway and pavers had years of staining and algae. One treatment and they look like the day we bought the home. The crew was meticulous — they even rinsed our azaleas before they left."</blockquote>
+      <blockquote>"[Customer's review, in their own words]"</blockquote>
       <div class="testimonial-author">
-        <strong>Margaret & Tom H.</strong>
-        <span>Kiawah Island, SC · Driveway & House Wash</span>
+        <strong>[Customer Name]</strong>
+        <span>[Neighborhood], SC · [Service]</span>
       </div>
     </div>
     <div class="testimonial-card">
       <div class="stars">★★★★★</div>
-      <blockquote>"I've used three different companies on Seabrook over the years. Barrier Island is the only one that actually follows up, sends photos, and stands behind their work. Worth every penny."</blockquote>
+      <blockquote>"[Customer's review, in their own words]"</blockquote>
       <div class="testimonial-author">
-        <strong>Robert C.</strong>
-        <span>Seabrook Island, SC · Full-Service Package</span>
+        <strong>[Customer Name]</strong>
+        <span>[Neighborhood], SC · [Service]</span>
       </div>
     </div>
     <div class="testimonial-card">
       <div class="stars">★★★★★</div>
-      <blockquote>"As a property manager overseeing several Johns Island homes, I need a company I can set and forget. Barrier Island is exactly that — consistent, professional, and my clients rave about the results."</blockquote>
+      <blockquote>"[Customer's review, in their own words]"</blockquote>
       <div class="testimonial-author">
-        <strong>Dana F.</strong>
-        <span>Johns Island, SC · Property Management Account</span>
-      </div>
-    </div>
-    <div class="testimonial-card">
-      <div class="stars">★★★★★</div>
-      <blockquote>"The gutters on our Charleston single house haven't looked this good in years. Zero mess left behind. They wrapped the job in half the time I expected and charged exactly what they quoted."</blockquote>
-      <div class="testimonial-author">
-        <strong>Elizabeth M.</strong>
-        <span>Historic Charleston, SC · Gutter Cleaning</span>
-      </div>
-    </div>
-    <div class="testimonial-card">
-      <div class="stars">★★★★★</div>
-      <blockquote>"Salt air is brutal on exteriors. These guys understand coastal homes in a way that the generic pressure-washing services simply don't. My Hardie board siding has never looked better."</blockquote>
-      <div class="testimonial-author">
-        <strong>James & Carol B.</strong>
-        <span>Edisto Island, SC · House & Driveway Wash</span>
-      </div>
-    </div>
-    <div class="testimonial-card">
-      <div class="stars">★★★★★</div>
-      <blockquote>"We hired Barrier Island before listing our home and the difference was night and day. Our realtor said the exterior photos looked like a brand-new build. It sold above asking within a week."</blockquote>
-      <div class="testimonial-author">
-        <strong>Patricia L.</strong>
-        <span>Folly Beach, SC · Pre-Listing Package</span>
+        <strong>[Customer Name]</strong>
+        <span>[Neighborhood], SC · [Service]</span>
       </div>
     </div>
   </div>
@@ -1269,7 +1252,7 @@
       <ul>
         <li><a href="#about">About Us</a></li>
         <li><a href="#process">Our Process</a></li>
-        <li><a href="#testimonials">Reviews</a></li>
+        <!-- REVIEWS LINK: <li><a href="#testimonials">Reviews</a></li> -->
         <li><a href="#areas">Service Areas</a></li>
         <li><a href="#quote">Contact</a></li>
       </ul>
