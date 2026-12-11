@@ -516,6 +516,14 @@
     color: var(--brass); font-weight: 600;
   }
   .area-pin { color: var(--sage); font-size: 1rem; margin-right: 10px; }
+  .area-home { margin-top: 2rem; font-size: .95rem; color: var(--navy); }
+  .area-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.2rem; }
+  .area-chip {
+    display: inline-block; padding: 8px 14px; border: 1px solid var(--sage-lt);
+    border-radius: 999px; font-size: .8rem; color: var(--navy); text-decoration: none;
+    transition: border-color .2s, color .2s;
+  }
+  .area-chip:hover { border-color: var(--brass); color: var(--brass); }
 
   /* ── QUOTE FORM ── */
   #quote {
@@ -1091,22 +1099,22 @@
       <h2>Serving the <em>Entire</em> Lowcountry</h2>
       <div class="brass-rule"></div>
       <p class="section-lead">From the barrier islands to downtown Charleston, we're your neighbors — and we know every microclimate, every architectural style, every salt-air challenge unique to these communities.</p>
-      <ul class="area-list">
-        <li><span><span class="area-pin">◉</span><a href="/kiawah-island/" class="area-link">Kiawah Island</a></span><span class="area-tag">Primary Zone</span></li>
-        <li><span><span class="area-pin">◉</span><a href="/seabrook-island/" class="area-link">Seabrook Island</a></span><span class="area-tag">Primary Zone</span></li>
-        <li><span><span class="area-pin">◉</span><a href="/johns-island/" class="area-link">Johns Island</a></span><span class="area-tag">Primary Zone</span></li>
-        <li><span><span class="area-pin">◉</span><a href="/charleston/" class="area-link">Historic Charleston</a></span><span class="area-tag">Primary Zone</span></li>
-        <li><span><span class="area-pin">○</span><a href="/james-island/" class="area-link">James Island</a></span><span class="area-tag">Service Zone</span></li>
-        <li><span><span class="area-pin">○</span><a href="/edisto-island/" class="area-link">Edisto Island</a></span><span class="area-tag">Service Zone</span></li>
-        <li><span><span class="area-pin">○</span><a href="/mount-pleasant/" class="area-link">Mount Pleasant</a></span><span class="area-tag">Service Zone</span></li>
-        <li><span><span class="area-pin">○</span><a href="/folly-beach/" class="area-link">Folly Beach</a></span><span class="area-tag">Service Zone</span></li>
-        <li><span><span class="area-pin">○</span><a href="/west-ashley/" class="area-link">West Ashley</a></span><span class="area-tag">Service Zone</span></li>
-        <li><span><span class="area-pin">○</span><a href="/daniel-island/" class="area-link">Daniel Island</a></span><span class="area-tag">Service Zone</span></li>
-        <li><span><span class="area-pin">○</span><a href="/isle-of-palms/" class="area-link">Isle of Palms</a></span><span class="area-tag">Service Zone</span></li>
-        <li><span><span class="area-pin">○</span><a href="/sullivans-island/" class="area-link">Sullivan&#x27;s Island</a></span><span class="area-tag">Service Zone</span></li>
-        <li><span><span class="area-pin">○</span><a href="/wadmalaw-island/" class="area-link">Wadmalaw Island</a></span><span class="area-tag">Service Zone</span></li>
-        <li><span><span class="area-pin">○</span><a href="/summerville/" class="area-link">Summerville</a></span><span class="area-tag">Service Zone</span></li>
-      </ul>
+      <p class="area-home"><span class="area-pin">◉</span>Based on <a href="/johns-island/" class="area-link">Johns Island</a> and serving the entire Lowcountry — but we frequently travel elsewhere, too. Some of the areas we serve:</p>
+      <div class="area-chips">
+        <a href="/kiawah-island/" class="area-chip">Kiawah Island</a>
+        <a href="/seabrook-island/" class="area-chip">Seabrook Island</a>
+        <a href="/wadmalaw-island/" class="area-chip">Wadmalaw Island</a>
+        <a href="/james-island/" class="area-chip">James Island</a>
+        <a href="/folly-beach/" class="area-chip">Folly Beach</a>
+        <a href="/charleston/" class="area-chip">Charleston</a>
+        <a href="/west-ashley/" class="area-chip">West Ashley</a>
+        <a href="/edisto-island/" class="area-chip">Edisto Island</a>
+        <a href="/mount-pleasant/" class="area-chip">Mount Pleasant</a>
+        <a href="/daniel-island/" class="area-chip">Daniel Island</a>
+        <a href="/sullivans-island/" class="area-chip">Sullivan&#x27;s Island</a>
+        <a href="/isle-of-palms/" class="area-chip">Isle of Palms</a>
+        <a href="/summerville/" class="area-chip">Summerville</a>
+      </div>
     </div>
     <div class="areas-map-placeholder">
       <!-- Stylized Lowcountry coastline SVG -->
