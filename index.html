@@ -516,14 +516,26 @@
     color: var(--brass); font-weight: 600;
   }
   .area-pin { color: var(--sage); font-size: 1rem; margin-right: 10px; }
-  .area-home { margin-top: 2rem; font-size: .95rem; color: var(--navy); }
-  .area-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.2rem; }
-  .area-chip {
-    display: inline-block; padding: 8px 14px; border: 1px solid var(--sage-lt);
-    border-radius: 999px; font-size: .8rem; color: var(--navy); text-decoration: none;
-    transition: border-color .2s, color .2s;
+  .area-home { margin-top: 2rem; font-size: .9rem; color: #6B7B6E; line-height: 1.8; }
+  .area-drop { margin-top: 1.6rem; border-top: 1px solid var(--sage-lt); border-bottom: 1px solid var(--sage-lt); }
+  .area-drop summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 0; font-size: .68rem; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--navy); font-weight: 600;
   }
-  .area-chip:hover { border-color: var(--brass); color: var(--brass); }
+  .area-drop summary::-webkit-details-marker { display: none; }
+  .area-drop summary:hover { color: var(--brass); }
+  .area-drop-icon { position: relative; width: 12px; height: 12px; flex-shrink: 0; }
+  .area-drop-icon::before, .area-drop-icon::after {
+    content: ""; position: absolute; left: 0; top: 50%; width: 12px; height: 1.5px;
+    background: var(--brass); transition: transform .3s ease;
+  }
+  .area-drop-icon::after { transform: rotate(90deg); }
+  .area-drop[open] .area-drop-icon::after { transform: rotate(0deg); }
+  .area-drop ul { list-style: none; padding: 0 0 16px; margin: 0; columns: 2; column-gap: 28px; }
+  .area-drop li { break-inside: avoid; padding: 9px 0; font-size: .88rem; }
+  .area-drop li a { color: var(--navy); text-decoration: none; transition: color .2s; }
+  .area-drop li a:hover { color: var(--brass); }
 
   /* ── QUOTE FORM ── */
   #quote {
@@ -1099,22 +1111,25 @@
       <h2>Serving the <em>Entire</em> Lowcountry</h2>
       <div class="brass-rule"></div>
       <p class="section-lead">From the barrier islands to downtown Charleston, we're your neighbors — and we know every microclimate, every architectural style, every salt-air challenge unique to these communities.</p>
-      <p class="area-home"><span class="area-pin">◉</span>Based on <a href="/johns-island/" class="area-link">Johns Island</a> and serving the entire Lowcountry — but we frequently travel elsewhere, too. Some of the areas we serve:</p>
-      <div class="area-chips">
-        <a href="/kiawah-island/" class="area-chip">Kiawah Island</a>
-        <a href="/seabrook-island/" class="area-chip">Seabrook Island</a>
-        <a href="/wadmalaw-island/" class="area-chip">Wadmalaw Island</a>
-        <a href="/james-island/" class="area-chip">James Island</a>
-        <a href="/folly-beach/" class="area-chip">Folly Beach</a>
-        <a href="/charleston/" class="area-chip">Charleston</a>
-        <a href="/west-ashley/" class="area-chip">West Ashley</a>
-        <a href="/edisto-island/" class="area-chip">Edisto Island</a>
-        <a href="/mount-pleasant/" class="area-chip">Mount Pleasant</a>
-        <a href="/daniel-island/" class="area-chip">Daniel Island</a>
-        <a href="/sullivans-island/" class="area-chip">Sullivan&#x27;s Island</a>
-        <a href="/isle-of-palms/" class="area-chip">Isle of Palms</a>
-        <a href="/summerville/" class="area-chip">Summerville</a>
-      </div>
+      <p class="area-home">Based on <a href="/johns-island/" class="area-link">Johns Island</a> and serving the entire Lowcountry — but we frequently travel elsewhere, too.</p>
+      <details class="area-drop">
+        <summary>Commonly Serviced Areas<span class="area-drop-icon" aria-hidden="true"></span></summary>
+        <ul>
+          <li><a href="/kiawah-island/">Kiawah Island</a></li>
+          <li><a href="/seabrook-island/">Seabrook Island</a></li>
+          <li><a href="/wadmalaw-island/">Wadmalaw Island</a></li>
+          <li><a href="/james-island/">James Island</a></li>
+          <li><a href="/folly-beach/">Folly Beach</a></li>
+          <li><a href="/charleston/">Charleston</a></li>
+          <li><a href="/west-ashley/">West Ashley</a></li>
+          <li><a href="/edisto-island/">Edisto Island</a></li>
+          <li><a href="/mount-pleasant/">Mount Pleasant</a></li>
+          <li><a href="/daniel-island/">Daniel Island</a></li>
+          <li><a href="/sullivans-island/">Sullivan&#x27;s Island</a></li>
+          <li><a href="/isle-of-palms/">Isle of Palms</a></li>
+          <li><a href="/summerville/">Summerville</a></li>
+        </ul>
+      </details>
     </div>
     <div class="areas-map-placeholder">
       <!-- Stylized Lowcountry coastline SVG -->
