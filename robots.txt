@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /assets/logo-email.png
 
 Sitemap: https://www.barrierclean.com/sitemap.xml
